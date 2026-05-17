@@ -110,7 +110,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.grid .cell .title-box:hover {
+.grid .cell:hover .title-box {
   scale: 1.03;
   background: linear-gradient(135deg, #ffcd45, #ac5fff);
   background-color: transparent;
