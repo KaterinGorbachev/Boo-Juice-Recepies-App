@@ -215,7 +215,8 @@ const sendRecipe = async (recipeData) => {
     }
 
     
-    statePopup('Receta creada con exito', '¡Yupi!','🫰', 1500, '#a1d44f','#036310' )
+    statePopup('Receta creada con exito', '¡Yupi!','🫰', 1500, '#036310','#a1d44f' )
+    setTimeout(() => { window.location.assign(`/receta/${recetaId}`); }, 1500);
     
     
     console.log("Saved recipe:", data);
