@@ -212,14 +212,12 @@ const sendRecipe = async (recipeData) => {
         tipsFieldset.querySelectorAll(".tip .btn_remove_tip").forEach(b => b.classList.add("hidden"));
       }
 
-    }
+      statePopup('Receta creada con exito', '¡Yupi!','🫰', 1500, '#036310','#a1d44f' )
+      const recetaId = data.receta_id;
+      setTimeout(() => { window.location.assign(`/receta/${recetaId}`); }, 1500);
 
-    
-    statePopup('Receta creada con exito', '¡Yupi!','🫰', 1500, '#036310','#a1d44f' )
-    setTimeout(() => { window.location.assign(`/receta/${recetaId}`); }, 1500);
-    
-    
-    console.log("Saved recipe:", data);
+      console.log("Saved recipe:", data);
+    }
 
     
 

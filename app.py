@@ -369,7 +369,7 @@ def get_new_recipe():
         logger.error(f"Error inserting recipe: {e}")
         return jsonify({"error": "Error inserting recipe into database"}), 500
 
-    return jsonify({"status": "ok"}), 200
+    return jsonify({"status": "ok", "receta_id": int(receta_id)}), 200
 
 
 @app.route('/tablacalorias/from_receta/<int:id>')
