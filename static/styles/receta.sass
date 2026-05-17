@@ -28,16 +28,25 @@ textarea
 /// svg styles 
 
 .like__heart
-  
+
   @include mix.transition-ease
   cursor: pointer
-    
+
   &:hover
     transform: scale(1.2)
 
-  // path 
+  // path
   //   filter: drop-shadow(6px 6px 0px variables.$light-title-h1-color)
-    
+
+.save-receta-heart
+  .heart-filled
+    display: none
+  &[data-saved="true"]
+    .heart-outline
+      display: none
+    .heart-filled
+      display: inline-block
+
 
 
 .play_svg

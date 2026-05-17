@@ -68,6 +68,16 @@ textarea {
   transform: scale(1.2);
 }
 
+.save-receta-heart .heart-filled {
+  display: none;
+}
+.save-receta-heart[data-saved=true] .heart-outline {
+  display: none;
+}
+.save-receta-heart[data-saved=true] .heart-filled {
+  display: inline-block;
+}
+
 .play_svg {
   width: 22px;
   height: 20px;
