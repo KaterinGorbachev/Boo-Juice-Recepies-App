@@ -663,11 +663,12 @@ header .header__box .burger__box {
 header .header__box .burger__box .menu-btn {
   position: absolute;
   z-index: 13;
-  right: -4px;
-  top: -10px;
-  height: 40px;
-  width: 36px;
-  padding: 10px 4px;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 44px;
+  width: 44px;
+  padding: 12px 8px;
   background: transparent;
   border: none;
   cursor: pointer;
