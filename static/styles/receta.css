@@ -595,6 +595,11 @@ textarea {
   gap: 1rem;
   transition: all 0.5s ease-in-out;
 }
+@media (min-width: 993px) {
+  .ingredientes .ingredientes__btns {
+    display: none;
+  }
+}
 .ingredientes .ingredientes__btns .theme-toggle {
   position: relative;
   width: 90px;
@@ -668,12 +673,6 @@ textarea {
   color: #2B0125;
   font-family: "Bai Jamjuree", sans-serif;
   font-weight: 600;
-}
-.ingredientes .hint_pantalla {
-  font-size: 12px;
-  color: gray;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
 }
 .ingredientes .ingredientes__size {
   display: flex;
