@@ -21,30 +21,30 @@
             result.items.forEach(function (item) {
                 const imgSrc = item.portada || fallbackImages[Math.floor(Math.random() * fallbackImages.length)];
 
-                const cell = document.createElement('div');
+                const cell = document.createElement('a');
                 cell.className = 'cell';
                 cell.id = 'receta_id_' + item.id;
+                cell.href = '/receta/' + item.id;
 
                 const imgBox = document.createElement('div');
                 imgBox.className = 'img-box';
                 const img = document.createElement('img');
                 img.src = imgSrc;
                 img.alt = item.nombre_receta;
-                img.width = 400;
-                img.height = 300;
+                img.width = 600;
+                img.height = 400;
                 img.loading = 'lazy';
                 img.decoding = 'async';
                 imgBox.appendChild(img);
 
-                const link = document.createElement('a');
-                link.className = 'title-box';
-                link.href = '/receta/' + item.id;
+                const titleBox = document.createElement('div');
+                titleBox.className = 'title-box';
                 const h2 = document.createElement('h2');
                 h2.textContent = item.nombre_receta;
-                link.appendChild(h2);
+                titleBox.appendChild(h2);
 
                 cell.appendChild(imgBox);
-                cell.appendChild(link);
+                cell.appendChild(titleBox);
                 grid.appendChild(cell);
             });
 
