@@ -668,7 +668,15 @@ textarea {
 .ingredientes .ingredientes__btns .theme-toggle input:checked + .slider .icon {
   transform: translateX(55px);
 }
-.ingredientes .ingredientes__btns .toggle_label {
+.ingredientes .ingredientes__btns .theme-toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 0.5rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ingredientes .ingredientes__btns .theme-toggle-info .toggle_label {
   font-size: 14px;
   color: #2B0125;
   font-family: "Bai Jamjuree", sans-serif;

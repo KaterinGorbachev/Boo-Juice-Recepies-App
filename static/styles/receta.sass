@@ -445,11 +445,19 @@ textarea
     .theme-toggle input:checked + .slider .icon 
       transform: translateX(55px)
 
-    .toggle_label
-      font-size: 14px
-      color: variables.$light-buttons-text
-      font-family: variables.$font-text
-      font-weight: 600
+    .theme-toggle-info
+      display: flex
+      flex-direction: column
+      gap: 4px
+      margin-left: 0.5rem
+      flex: 1 1 0
+      min-width: 0      
+
+      .toggle_label
+        font-size: 14px
+        color: variables.$light-buttons-text
+        font-family: variables.$font-text
+        font-weight: 600
 
   
 
