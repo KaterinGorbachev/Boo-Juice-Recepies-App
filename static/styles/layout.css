@@ -628,32 +628,45 @@ header .header__box {
   height: 10vh;
   padding: 2rem;
 }
-header .header__box .logo__box {
-  position: relative;
-  width: 80px;
-  display: flex;
-  items-align: center;
-  justify-content: center;
-}
-header .header__box .logo__box .logo {
+header .header__box .logo {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: start;
   text-align: start;
-  width: 60px;
-  object-fit: contain;
+  gap: 1rem;
+  text-decoration: none;
+  outline: none;
+}
+header .header__box .logo .logo-box {
   position: fixed;
   top: 0.5rem;
   left: 1rem;
   z-index: 11;
+  width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-header .header__box .logo__box .logo img {
+header .header__box .logo .logo-box img {
   width: 100%;
+  object-fit: contain;
 }
 @media (min-width: 993px) {
-  header .header__box .logo__box .logo {
+  header .header__box .logo .logo-box {
     width: 80px;
+  }
+}
+header .header__box .logo .boo_juice {
+  margin-left: 60px;
+  font-size: 1.25rem;
+  font-family: "Bagel Fat One";
+  color: #F3BEE1;
+}
+@media (min-width: 993px) {
+  header .header__box .logo .boo_juice {
+    margin-left: 80px;
+    font-size: 2rem;
   }
 }
 header .header__box .burger__box {
@@ -777,22 +790,22 @@ header .header__box .burger__box .nav .menu-nav__link:hover {
   color: #a51c00;
   text-decoration: underline;
 }
-header .header__box .burger__box .nav .menu-nav .menu-nav__item:nth-child(1) {
+header .header__box .burger__box .nav .menu-nav__item:nth-child(1) {
   transition-delay: 0.25s;
 }
-header .header__box .burger__box .nav .menu-nav .menu-nav__item:nth-child(2) {
+header .header__box .burger__box .nav .menu-nav__item:nth-child(2) {
   transition-delay: 0.35s;
 }
-header .header__box .burger__box .nav .menu-nav .menu-nav__item:nth-child(3) {
+header .header__box .burger__box .nav .menu-nav__item:nth-child(3) {
   transition-delay: 0.45s;
 }
-header .header__box .burger__box .nav .menu-nav .menu-nav__item:nth-child(4) {
+header .header__box .burger__box .nav .menu-nav__item:nth-child(4) {
   transition-delay: 0.55s;
 }
-header .header__box .burger__box .nav .menu-nav .menu-nav__item:nth-child(5) {
+header .header__box .burger__box .nav .menu-nav__item:nth-child(5) {
   transition-delay: 0.65s;
 }
-header .header__box .burger__box .nav .menu-nav .menu-nav__item:nth-child(6) {
+header .header__box .burger__box .nav .menu-nav__item:nth-child(6) {
   transition-delay: 0.75s;
 }
 @media (min-width: 768px) {

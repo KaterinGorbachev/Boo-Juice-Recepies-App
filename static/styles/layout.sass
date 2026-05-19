@@ -496,27 +496,40 @@ header
         height: 10vh
         padding: 2rem
 
-        .logo__box
-            position: relative
-            width: 80px
-            display: flex
-            items-align: center
-            justify-content: center
+        .logo
+            @include mix.flexRow($horizontal: start, $vertical: center, $text-align: start)
+            gap: 1rem
+            text-decoration: none
+            outline: none
 
-
-            .logo
-                @include mix.flexRow($horizontal: start, $text-align: start)
-                width: 60px
-                object-fit: contain
+            .logo-box
                 position: fixed
                 top: 0.5rem
                 left: 1rem
                 z-index: 11
+                width: 60px
+                display: flex
+                align-items: center
+                justify-content: center
+
                 img
                     width: 100%
+                    object-fit: contain
 
                 @include mix.responsive($size: 'lg')
                     width: 80px
+
+            .boo_juice
+                margin-left: 60px
+                font-size: 1.25rem
+
+                font-family: variables.$font-title
+                color: variables.$light-checkbox-color
+
+                @include mix.responsive($size: 'lg')
+                    margin-left: 80px
+                    font-size: 2rem
+
 
         .burger__box
             position: relative
@@ -633,14 +646,17 @@ header
                             color: variables.$footer-background-color
                             text-decoration: underline
 
-                    @for $i from 1 through 6
-                        .menu-nav__item:nth-child(#{$i})
-                            transition-delay: ($i *0.1s) + 0.15s
+                @for $i from 1 through 6
+                    .menu-nav__item:nth-child(#{$i})
+                        transition-delay: ($i *0.1s) + 0.15s
 
-        @include mix.responsive($size: 'md')
+
+    @include mix.responsive($size: 'md')
+        .header__box
             .logo
                 left: 2rem
-
+    
+    
 main
     padding: 1rem
     padding-top: calc(10vh + 2.5rem)
