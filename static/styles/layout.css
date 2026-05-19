@@ -630,10 +630,12 @@ header .header__box {
 }
 header .header__box .logo__box {
   position: relative;
-  width: 80px;
   display: flex;
-  items-align: center;
-  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  text-align: start;
+  gap: 1rem;
 }
 header .header__box .logo__box .logo {
   display: flex;
@@ -641,6 +643,10 @@ header .header__box .logo__box .logo {
   align-items: center;
   justify-content: start;
   text-align: start;
+  gap: 1rem;
+  text-decoration: none;
+}
+header .header__box .logo__box .logo img {
   width: 60px;
   object-fit: contain;
   position: fixed;
@@ -648,12 +654,19 @@ header .header__box .logo__box .logo {
   left: 1rem;
   z-index: 11;
 }
-header .header__box .logo__box .logo img {
-  width: 100%;
+header .header__box .logo__box .logo .boo_juice {
+  margin-left: 60px;
+  font-size: 1.25rem;
+  font-family: "Bagel Fat One";
+  color: #F3BEE1;
 }
 @media (min-width: 768px) {
-  header .header__box .logo__box .logo {
+  header .header__box .logo__box .logo img {
     width: 80px;
+  }
+  header .header__box .logo__box .logo .boo_juice {
+    margin-left: 80px;
+    font-size: 2rem;
   }
 }
 header .header__box .burger__box {
