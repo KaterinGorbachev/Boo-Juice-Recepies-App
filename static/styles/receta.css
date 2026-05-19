@@ -787,6 +787,12 @@ textarea {
   .steps .player-box {
     top: 12vh;
     scroll-margin-top: 12vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-align: start;
+    padding: 0.5rem 2rem;
   }
 }
 .steps .player-box .player {
@@ -817,17 +823,63 @@ textarea {
     display: none;
   }
 }
-.steps .player-box .step-box {
+.steps .player-box .step-box-wrapper {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   text-align: start;
-  gap: 1rem;
+  gap: 0.5rem;
   width: 100%;
-  flex-wrap: wrap;
+  min-width: 0;
+  position: relative;
 }
-.steps .player-box .step-box .player-by-step {
+.steps .player-box .step-box-wrapper .step-scroll-btn {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background-color: transparent;
+  color: #D12300;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  text-align: start;
+  transition: all 0.5s ease-in-out;
+}
+.steps .player-box .step-box-wrapper .step-scroll-btn .change_play_step_svg {
+  width: 16px;
+  height: 16px;
+}
+.steps .player-box .step-box-wrapper .step-scroll-btn:hover {
+  background-color: #e8a7c2;
+  color: #6A8A36;
+}
+.steps .player-box .step-box-wrapper .step-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  text-align: start;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 2px;
+}
+.steps .player-box .step-box-wrapper .step-box::-webkit-scrollbar {
+  display: none;
+}
+.steps .player-box .step-box-wrapper .step-box .player-by-step {
+  flex: 0 0 auto;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -842,7 +894,7 @@ textarea {
   box-shadow: inset 0px -2px 0px 1.5px #FF8C00;
   transition: background 0.3s ease, box-shadow 0.1s ease;
 }
-.steps .player-box .step-box .player-by-step:hover {
+.steps .player-box .step-box-wrapper .step-box .player-by-step:hover {
   background: linear-gradient(135deg, #ffcd45, #ac5fff);
   box-shadow: inset 0px -2px 0px 1.5px rgba(168, 85, 247, 0.25);
   color: #fefefe;

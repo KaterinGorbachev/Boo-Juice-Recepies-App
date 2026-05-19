@@ -200,12 +200,22 @@
                     </button>
                                     
                 </div>
-                <div class="step-box">
-                    {% for item in data.pasos %}
-                    <button class="player-by-step" type="button"> {{ item.numero_paso }} </button>
-                    {% endfor %}
-
-
+                <div class="step-box-wrapper">
+                    <button type="button" class="step-scroll-btn step-scroll-btn--prev" aria-label="Scroll steps left">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="change_play_step_svg" fill="currentColor" style="transform: rotate(180deg); transform-origin: center;">
+                            <path d="M361.6 274.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L274.7 232 32 232c-17.7 0-32 14.3-32 32s14.3 32 32 32l242.7 0L156.3 397.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/>
+                        </svg>
+                    </button>
+                    <div class="step-box">
+                        {% for item in data.pasos %}
+                        <button class="player-by-step" type="button"> {{ item.numero_paso }} </button>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="step-scroll-btn step-scroll-btn--next" aria-label="Scroll steps right">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="change_play_step_svg" fill="currentColor">
+                            <path d="M361.6 274.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L274.7 232 32 232c-17.7 0-32 14.3-32 32s14.3 32 32 32l242.7 0L156.3 397.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/>
+                        </svg>
+                    </button>
                 </div>
 
             </div>

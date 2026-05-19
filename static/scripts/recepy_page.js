@@ -666,5 +666,43 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     //=================================================
 
+    //=============================================
+    // step-box horizontal scroll controls
+    //=================================================
+    const stepBox = document.querySelector('.step-box-wrapper .step-box');
+    const stepPrevBtn = document.querySelector('.step-scroll-btn--prev');
+    const stepNextBtn = document.querySelector('.step-scroll-btn--next');
+
+    if (stepBox && stepPrevBtn && stepNextBtn) {
+        const getScrollAmount = () => {
+            const firstStep = stepBox.querySelector('.player-by-step');
+            const step = firstStep ? firstStep.offsetWidth : 30;
+            const gap = parseFloat(getComputedStyle(stepBox).gap) || 0;
+            return (step + gap) * 3;
+        };
+
+        const updateStepScrollBtns = () => {
+            const max = stepBox.scrollWidth - stepBox.clientWidth;
+            const atStart = stepBox.scrollLeft <= 1;
+            const atEnd = stepBox.scrollLeft >= max - 1;
+            const noOverflow = max <= 1;
+            stepPrevBtn.disabled = atStart || noOverflow;
+            stepNextBtn.disabled = atEnd || noOverflow;
+            stepPrevBtn.style.visibility = noOverflow ? 'hidden' : 'visible';
+            stepNextBtn.style.visibility = noOverflow ? 'hidden' : 'visible';
+        };
+
+        stepPrevBtn.addEventListener('click', () => {
+            stepBox.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+        });
+        stepNextBtn.addEventListener('click', () => {
+            stepBox.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+        });
+        stepBox.addEventListener('scroll', updateStepScrollBtns, { passive: true });
+        window.addEventListener('resize', updateStepScrollBtns);
+        updateStepScrollBtns();
+    }
+    //=================================================
+
 
 })

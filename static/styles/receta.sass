@@ -546,6 +546,8 @@ textarea
     @include mix.responsive ($size: 'lg')
       top: 12vh
       scroll-margin-top: 12vh
+      @include  mix.flexRow($vertical: center, $horizontal: center, $text-align: start)
+      padding: 0.5rem 2rem
     
 
     .player       
@@ -563,31 +565,69 @@ textarea
         display: none
         
       
-    .step-box
-      @include  mix.flexRow($vertical: center, $horizontal: center, $text-align: start)
-      gap: variables.$gap-min
+    .step-box-wrapper
+      @include mix.flexRow($vertical: center, $horizontal: center)
+      gap: calc( variables.$gap-min / 2 )
       width: 100%
-      flex-wrap: wrap
+      min-width: 0
+      position: relative
 
-      .player-by-step
-        width: 30px
-        height: 30px
+      .step-scroll-btn
+        flex: 0 0 auto
+        width: 28px
+        height: 28px
         border-radius: 50%
         border: none
         outline: none
-        background-color: variables.$title-color
-        color: variables.$title-stroke
-        font-family: variables.$font-text
-        font-weight: 900
-        font-size: 1rem
         cursor: pointer
-        box-shadow: inset 0px -2px 0px 1.5px variables.$focus-color
-        transition: background 0.3s ease, box-shadow 0.1s ease
-  
+        background-color: transparent
+        color: variables.$title-stroke
+        @include mix.flexRow($vertical: center, $horizontal: center)
+        @include mix.transition-ease
+
+        .change_play_step_svg
+          width: 16px
+          height: 16px
+
         &:hover
-          background: variables.$magic-gradient
-          box-shadow: inset 0px -2px 0px 1.5px variables.$violet-glow
-          color: variables.$light-text-background-color
+          background-color: variables.$light-buttons-color
+          color: variables.$dark-buttons-color
+
+      .step-box
+        @include mix.flexRow($vertical: center, $horizontal: start, $text-align: start)
+        gap: variables.$gap-min
+        flex: 1 1 auto
+        min-width: 0
+        overflow-x: auto
+        overflow-y: hidden
+        scroll-behavior: smooth
+        scrollbar-width: none
+        -ms-overflow-style: none
+        padding: 4px 2px 
+
+        &::-webkit-scrollbar
+          display: none
+
+        .player-by-step
+          flex: 0 0 auto
+          width: 30px
+          height: 30px
+          border-radius: 50%
+          border: none
+          outline: none
+          background-color: variables.$title-color
+          color: variables.$title-stroke
+          font-family: variables.$font-text
+          font-weight: 900
+          font-size: 1rem
+          cursor: pointer
+          box-shadow: inset 0px -2px 0px 1.5px variables.$focus-color
+          transition: background 0.3s ease, box-shadow 0.1s ease
+
+          &:hover
+            background: variables.$magic-gradient
+            box-shadow: inset 0px -2px 0px 1.5px variables.$violet-glow
+            color: variables.$light-text-background-color
 
   .label
     position: relative
