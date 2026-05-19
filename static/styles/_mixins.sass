@@ -29,6 +29,9 @@ $breakpoints: (
   @else if $size == 'lg'
       @media (min-width: map.get($breakpoints, 'lg'))
           @content
+  @else if $size == 'mobile-landscape'
+      @media (orientation: landscape) and (max-height: 500px)
+          @content
   @else
       @warn "El tamaño #{size} no existe"
 

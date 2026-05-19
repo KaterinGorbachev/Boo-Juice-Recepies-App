@@ -836,6 +836,11 @@ main .layout-wrapper {
   gap: 2rem;
   max-width: 960px;
 }
+@media (orientation: landscape) and (max-height: 500px) {
+  main {
+    padding: 4rem;
+  }
+}
 @media (min-width: 993px) {
   main {
     padding: 2rem;
@@ -845,7 +850,6 @@ main .layout-wrapper {
 footer {
   width: 100%;
   position: relative;
-  padding-top: 4rem;
 }
 footer .footer {
   display: flex;
@@ -856,14 +860,17 @@ footer .footer {
   width: 100%;
   background-color: #310A18;
   color: #a71d56;
-  padding-bottom: 3rem;
+  gap: 2rem;
   padding: 0.2rem 2rem;
+  padding-top: 2rem;
 }
 footer .section .boo-juice {
   padding: 2rem 0.45rem;
   font-size: 2.5rem;
   font-family: "Bagel Fat One";
   color: #F3BEE1;
+  text-decoration: none;
+  outline: none;
 }
 footer .footer__info {
   display: flex;
@@ -872,8 +879,7 @@ footer .footer__info {
   justify-content: center;
   text-align: start;
   width: 100%;
-  padding-bottom: 5rem;
-  gap: 5rem;
+  gap: 2rem;
 }
 footer .footer__info .social__reds {
   display: flex;
@@ -891,6 +897,9 @@ footer .footer__info .social {
 }
 footer .footer__info .social svg {
   color: #ffcd45;
+}
+footer .footer__info .social svg:hover {
+  color: #9d00ff;
 }
 
 /*# sourceMappingURL=layout.css.map */

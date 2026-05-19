@@ -670,7 +670,9 @@ main
         @include mix.flexColumn($vertical: space-between, $horizontal: center)
         gap: variables.$gap-min*2
         max-width: 960px
-
+    @include mix.responsive($size: 'mobile-landscape')
+        padding: 4rem
+        
     @include mix.responsive($size: 'lg')
         padding: 2rem
         
@@ -684,27 +686,31 @@ main
 footer
     width: 100%
     position: relative
-    padding-top: 4rem
+    
 
     .footer
         @include mix.flexColumn()
         width: 100%
         background-color: variables.$light-header-background-color
         color: variables.$light-title-h1-color
-        padding-bottom: 3rem
+        gap: 2rem
+        
         padding: 0.2rem 2rem
+        padding-top: 2rem
 
     .section
+        
         .boo-juice
             padding: 2rem 0.45rem
             font-size: 2.5rem
             font-family: variables.$font-title
             color: variables.$light-checkbox-color
+            text-decoration: none
+            outline: none
     .footer__info
         @include mix.flexColumn($horizontal: center)
         width: 100%
-        padding-bottom: 5rem
-        gap: 5rem
+        gap: 2rem
         .social__reds
             @include mix.flexRow($horizontal: center)
             width: 100%
@@ -715,6 +721,8 @@ footer
             cursor: pointer
             svg
                 color: variables.$title-color
+                &:hover
+                    color: variables.$dark-h3-color
 
 
 
