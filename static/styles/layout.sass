@@ -515,7 +515,7 @@ header
                 img
                     width: 100%
 
-                @include mix.responsive($size: 'md')
+                @include mix.responsive($size: 'lg')
                     width: 80px
 
         .burger__box
@@ -647,7 +647,6 @@ main
     position: relative
     width: 100%
     @include mix.flexColumn($vertical: start, $horizontal: center)
-    gap: variables.$gap-min*2
     min-height: 90vh
 
     .layout-wrapper
@@ -656,7 +655,7 @@ main
         gap: variables.$gap-min*2
         max-width: 960px
 
-    @include mix.responsive($size: 'md')
+    @include mix.responsive($size: 'lg')
         padding: 1rem 2rem
         padding-top: calc(10vh + 1rem)
 

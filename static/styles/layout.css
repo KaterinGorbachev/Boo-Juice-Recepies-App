@@ -630,12 +630,10 @@ header .header__box {
 }
 header .header__box .logo__box {
   position: relative;
+  width: 80px;
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: start;
-  text-align: start;
-  gap: 1rem;
+  items-align: center;
+  justify-content: center;
 }
 header .header__box .logo__box .logo {
   display: flex;
@@ -643,10 +641,6 @@ header .header__box .logo__box .logo {
   align-items: center;
   justify-content: start;
   text-align: start;
-  gap: 1rem;
-  text-decoration: none;
-}
-header .header__box .logo__box .logo img {
   width: 60px;
   object-fit: contain;
   position: fixed;
@@ -654,19 +648,12 @@ header .header__box .logo__box .logo img {
   left: 1rem;
   z-index: 11;
 }
-header .header__box .logo__box .logo .boo_juice {
-  margin-left: 60px;
-  font-size: 1.25rem;
-  font-family: "Bagel Fat One";
-  color: #F3BEE1;
+header .header__box .logo__box .logo img {
+  width: 100%;
 }
-@media (min-width: 768px) {
-  header .header__box .logo__box .logo img {
+@media (min-width: 993px) {
+  header .header__box .logo__box .logo {
     width: 80px;
-  }
-  header .header__box .logo__box .logo .boo_juice {
-    margin-left: 80px;
-    font-size: 2rem;
   }
 }
 header .header__box .burger__box {
@@ -824,7 +811,6 @@ main {
   align-items: center;
   justify-content: start;
   text-align: start;
-  gap: 2rem;
   min-height: 90vh;
 }
 main .layout-wrapper {
@@ -837,7 +823,7 @@ main .layout-wrapper {
   gap: 2rem;
   max-width: 960px;
 }
-@media (min-width: 768px) {
+@media (min-width: 993px) {
   main {
     padding: 1rem 2rem;
     padding-top: calc(10vh + 1rem);
