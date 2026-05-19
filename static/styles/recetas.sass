@@ -7,9 +7,66 @@
 .load-more
   @include mix.flexColumn()
   width: 100%
-  
 
+
+.search-box
+  @include mix.flexRow($horizontal: space-between)
+  gap: 1rem
+  width: 100%
+  margin: 1rem 0 1.5rem
+  padding: 0.5rem
+  border-radius: variables.$radius
+  background-color: variables.$light-primary-background-color
+  border: 2px solid variables.$title-color
+  @include mix.transition-ease
+
+  &:focus-within
+    border-color: variables.$outline-btn-color
+    box-shadow: 0 0 0 2px variables.$violet-glow
+    background-color: variables.$light-text-background-color
+
+  .search-input
+    width: 100%
     
+    padding: 0.65rem 1rem
+    border: transparent
+    border-radius: variables.$radius
+    color: variables.$light-title-h1-color
+    background: transparent
+    font-family: variables.$font-text
+    font-size: clamp(14px, 1rem, 16px)
+    outline: none
+    @include mix.transition-ease
+
+    &::placeholder
+      color: variables.$light-buttons-text
+      opacity: 0.8
+
+  .search-button
+    padding: 0.65rem 1rem
+    border: transparent
+    border-radius: variables.$radius
+    color: variables.$light-title-h1-color
+    background: variables.$light-buttons-color
+    font-family: variables.$font-text
+    font-size: clamp(14px, 1rem, 16px)
+    cursor: pointer
+    @include mix.transition-ease
+
+    &:hover
+      background: variables.$magic-gradient
+      color: variables.$light-text-background-color
+      box-shadow: 0 0 0 2px variables.$violet-glow
+
+
+.empty-state
+  text-align: center
+  font-family: variables.$font-text
+  color: variables.$light-title-h1-color
+  margin: 1rem 0
+  opacity: 0.85
+
+
 .page-name
   @include mix.flexColumn($horizontal: start)
   margin-top: 2rem

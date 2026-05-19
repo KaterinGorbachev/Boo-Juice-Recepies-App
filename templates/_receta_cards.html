@@ -1,0 +1,30 @@
+{# Partial: renders the grid cells for a page of recipes.
+   Used by both the full page (allrecepies.html) and the JSON/HTML partial endpoint. #}
+{% set fallback_images = [
+    url_for('static', filename='assets/images/ChatGPT-May17202603_39_57-cat-bg.webp'),
+    url_for('static', filename='assets/images/copilot-bg-4caracters.webp'),
+    url_for('static', filename='assets/images/copilot-bg-17-05.webp'),
+    url_for('static', filename='assets/images/copilot-bg-pumpkin.webp'),
+    url_for('static', filename='assets/images/copilot-converted-bg.webp'),
+    url_for('static', filename='assets/images/Gemini_Generated_Image_bg.webp'),
+    url_for('static', filename='assets/images/gemini-bg.webp'),
+    url_for('static', filename='assets/images/gpt-bg-4.webp'),
+    url_for('static', filename='assets/images/gpt-cat-bg-3.webp')
+] %}
+{% for item in data %}
+<a class="cell" id="{{ 'receta_id_' + item.id|string }}" href="{{ url_for('recepy_page.receta', id=item.id) }}">
+    <div class="img-box">
+        <img
+            src="{{ item.portada or (fallback_images | random) }}"
+            alt="{{ item.nombre_receta }}"
+            width="600"
+            height="400"
+            loading="{{ 'eager' if (loop.first and loop_first_eager) else 'lazy' }}"
+            decoding="async"
+            >
+    </div>
+    <div class="title-box">
+        <h2>{{ item.nombre_receta }}</h2>
+    </div>
+</a>
+{% endfor %}

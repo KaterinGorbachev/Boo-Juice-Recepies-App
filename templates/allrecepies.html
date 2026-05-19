@@ -3,7 +3,7 @@
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/recetas.css')}}">
 
-        
+
 {% endblock %}
 
 
@@ -13,69 +13,52 @@
 {% block content %}
 
 <div class="page-description-title">
-    
+
     <h1 class="page__title">Recetas para Helloween</h1>
     <p class="description">Encuentra las mejores recetas para celebrar el Helloween con tus seres queridos.</p>
+    <div class="search-box">
+        <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar por nombre, descripción o ingrediente..."
+            value="{{ q or '' }}"
+            autocomplete="off"
+        >
+        <button id="search-btn" class="action-button" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 1.398a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/>
+            </svg>
+        </button>
+    </div>
 </div>
-<section class="grid">
-    {% if not data %}
 
-    <p>Habia un problema en descarga. Por favor intenta más tarde</p>
-    
+
+
+{% if data %}
+<p id="empty-state" class="empty-state hidden" ></p>
+{% else %}
+<p id="empty-state" class="empty-state">
+    {% if q %}
+        No se encontró ninguna receta para "{{ q }}".
+    {% else %}
+        Habia un problema en descarga. Por favor intenta más tarde
     {% endif %}
-    {% for item in data %}
-    <a class="cell" id="{{ 'receta_id_' + item.id|string }}" href="{{ url_for('recepy_page.receta', id=item.id) }}">
-        <div class="img-box">
-            <img
-                src="{{ item.portada or [
+</p>
+{% endif %}
 
-                    url_for('static', filename='assets/images/ChatGPT-May17202603_39_57-cat-bg.webp'),
-                    url_for('static', filename='assets/images/copilot-bg-4caracters.webp'),
-                    url_for('static', filename='assets/images/copilot-bg-17-05.webp'),
-                    url_for('static', filename='assets/images/copilot-bg-pumpkin.webp'),
-                    url_for('static', filename='assets/images/copilot-converted-bg.webp'),
-                    url_for('static', filename='assets/images/Gemini_Generated_Image_bg.webp'),
-                    url_for('static', filename='assets/images/gemini-bg.webp'),
-                    url_for('static', filename='assets/images/gpt-bg-4.webp'),
-                    url_for('static', filename='assets/images/gpt-cat-bg-3.webp')
-                ] | random }}"
-                alt="{{ item.nombre_receta }}"
-                width="600"
-                height="400"
-                loading="{{ 'eager' if loop.first else 'lazy' }}"
-                decoding="async"
-                >
-
-        </div>
-        <div class="title-box">
-            <h2>{{ item.nombre_receta }}</h2>
-        </div>
-
-    </a>
-
-    {% endfor %}
-
-    
-
-
+<section class="grid" id="recetas-grid">
+    {% with loop_first_eager=True %}
+        {% include '_receta_cards.html' %}
+    {% endwith %}
 </section>
+
 <div class="load-more">
     <button
         id="load-more-btn"
         class="{% if has_more %}action-button{% else %}outline-button-neutral{% endif %}"
         data-next-page="{{ page + 1 }}"
-        data-fallbacks='{{ [
-            url_for("static", filename="assets/images/ChatGPT-May17202603_39_57-cat-bg.webp"),
-            url_for("static", filename="assets/images/copilot-bg-4caracters.webp"),
-            url_for("static", filename="assets/images/copilot-bg-17-05.webp"),
-            url_for("static", filename="assets/images/copilot-bg-pumpkin.webp"),
-            url_for("static", filename="assets/images/copilot-converted-bg.webp"),
-            url_for("static", filename="assets/images/Gemini_Generated_Image_bg.webp"),
-            url_for("static", filename="assets/images/gemini-bg.webp"),
-            url_for("static", filename="assets/images/gpt-bg-4.webp"),
-            url_for("static", filename="assets/images/gpt-cat-bg-3.webp")
-
-        ] | tojson }}'
+        data-search="{{ q or '' }}"
         {% if not has_more %}disabled{% endif %}
     >{% if has_more %}Mostrar más <span class="button-symbol">🪄✨✨</span>{% else %}No hay más{% endif %}</button>
 </div>
@@ -88,4 +71,5 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='scripts/allrecepies.js') }}" defer></script>
+<script src="{{ url_for('static', filename='scripts/recepies_filter.js') }}" defer></script>
 {% endblock %}

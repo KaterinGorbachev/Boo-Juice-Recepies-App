@@ -7,6 +7,67 @@
   width: 100%;
 }
 
+.search-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  text-align: start;
+  gap: 1rem;
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  padding: 0.5rem;
+  border-radius: 15px;
+  background-color: #FCEBD9;
+  border: 2px solid #ffcd45;
+  transition: all 0.5s ease-in-out;
+}
+.search-box:focus-within {
+  border-color: #61204e;
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
+  background-color: #fefefe;
+}
+.search-box .search-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: transparent;
+  border-radius: 15px;
+  color: #a71d56;
+  background: transparent;
+  font-family: "Bai Jamjuree", sans-serif;
+  font-size: clamp(14px, 1rem, 16px);
+  outline: none;
+  transition: all 0.5s ease-in-out;
+}
+.search-box .search-input::placeholder {
+  color: #2B0125;
+  opacity: 0.8;
+}
+.search-box .search-button {
+  padding: 0.65rem 1rem;
+  border: transparent;
+  border-radius: 15px;
+  color: #a71d56;
+  background: #e8a7c2;
+  font-family: "Bai Jamjuree", sans-serif;
+  font-size: clamp(14px, 1rem, 16px);
+  cursor: pointer;
+  transition: all 0.5s ease-in-out;
+}
+.search-box .search-button:hover {
+  background: linear-gradient(135deg, #ffcd45, #ac5fff);
+  color: #fefefe;
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
+}
+
+.empty-state {
+  text-align: center;
+  font-family: "Bai Jamjuree", sans-serif;
+  color: #a71d56;
+  margin: 1rem 0;
+  opacity: 0.85;
+}
+
 .page-name {
   display: flex;
   flex-direction: column;

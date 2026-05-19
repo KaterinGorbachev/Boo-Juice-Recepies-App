@@ -441,6 +441,34 @@ def get_recepies_page(conn, limit, offset):
     return recetas, total
 
 
+def search_recepies_page(conn, q, limit, offset):
+    """Paginated case-insensitive search over recipe name, description, and ingredient names."""
+    cursor = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+    like = f"%{q}%"
+    where_sql = """
+        WHERE r.nombre_receta ILIKE %s
+           OR r.descripcion ILIKE %s
+           OR EXISTS (
+               SELECT 1
+               FROM ingredientes_en_receta ir
+               JOIN ingredientes i ON i.id = ir.ingrediente_id
+               WHERE ir.receta_id = r.id
+                 AND (i.nombre_ingrediente_es ILIKE %s OR i.nombre_ingrediente_en ILIKE %s)
+           )
+    """
+    cursor.execute(
+        f"SELECT r.* FROM recetas r {where_sql} ORDER BY r.id DESC LIMIT %s OFFSET %s;",
+        (like, like, like, like, limit, offset),
+    )
+    recetas = [dict(r) for r in cursor.fetchall()]
+    cursor.execute(
+        f"SELECT COUNT(*) AS total FROM recetas r {where_sql};",
+        (like, like, like, like),
+    )
+    total = cursor.fetchone()["total"]
+    return recetas, total
+
+
 def get_receta_by_id(rid, conn):
     cursor = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
     cursor.execute("SELECT * FROM recetas WHERE id = %s;", (rid,))

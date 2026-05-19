@@ -96,13 +96,17 @@ def _format_cantidad(item):
 @recepy_page.route('/recetas')
 def show_all_heloween_recepies():
     page = request.args.get("page", 1, type=int)
+    q = (request.args.get("q") or "").strip()
     is_user = session.get('user_loggedin')
 
     try:
         offset = (page - 1) * PAGE_SIZE
 
         with dbquery.get_connection() as conn:
-            visible_items, total = dbquery.get_recepies_page(conn, PAGE_SIZE, offset)
+            if q:
+                visible_items, total = dbquery.search_recepies_page(conn, q, PAGE_SIZE, offset)
+            else:
+                visible_items, total = dbquery.get_recepies_page(conn, PAGE_SIZE, offset)
 
         has_more = (offset + PAGE_SIZE) < total
 
@@ -116,23 +120,35 @@ def show_all_heloween_recepies():
         user=is_user,
         page=page,
         has_more=has_more,
+        q=q,
     )
 
 
-# load_more_recepies: returns the next page of recipes as JSON for AJAX infinite scroll
+# load_more_recepies: returns the next page of recipes (rendered cells + has_more flag)
+# for both the "Mostrar más" button and the live search filter.
 @recepy_page.route('/recetas/more')
 def load_more_recepies():
     page = request.args.get("page", 1, type=int)
+    q = (request.args.get("q") or "").strip()
     offset = (page - 1) * PAGE_SIZE
     try:
         with dbquery.get_connection() as conn:
-            visible_items, total = dbquery.get_recepies_page(conn, PAGE_SIZE, offset)
+            if q:
+                visible_items, total = dbquery.search_recepies_page(conn, q, PAGE_SIZE, offset)
+            else:
+                visible_items, total = dbquery.get_recepies_page(conn, PAGE_SIZE, offset)
         has_more = (offset + PAGE_SIZE) < total
-        items_data = [
-            {'id': item['id'], 'nombre_receta': item['nombre_receta'], 'portada': item.get('portada')}
-            for item in visible_items
-        ]
-        return jsonify({'items': items_data, 'has_more': has_more, 'page': page})
+        html = render_template(
+            '_receta_cards.html',
+            data=visible_items,
+            loop_first_eager=False,
+        )
+        return jsonify({
+            'html': html,
+            'has_more': has_more,
+            'page': page,
+            'count': len(visible_items),
+        })
     except Exception as e:
         logger.error(f"Error getting data: {e}")
         abort(500)
