@@ -9,10 +9,7 @@
 
 {% block title %}Boo-Juice Receta: {{ data.nombre_receta }} {% endblock %}
 
-{% block volver_button %}
-    <a href="/recetas#{{ 'receta_id_' + data.id|string }}" onclick="if (document.referrer.includes('boo-juice')) { history.back(); return false; } return true;" class="volver-button">Volver</a>
 
-{% endblock %}
 
 
 {% block content %}
@@ -21,6 +18,10 @@
     <div class="content-inner">
         <section class="comon__info">
             <div class="cell">
+                <div class="receta-nav-btn">
+                    <a href="/recetas#{{ 'receta_id_' + data.id|string }}" onclick="if (document.referrer.includes('boo-juice')) { history.back(); return false; } return true;" class="volver-button">Volver</a>
+                </div>
+                
                     <div class="img__box">
                         <img
                             src="{{ data.portada or [

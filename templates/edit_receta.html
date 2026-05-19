@@ -6,9 +6,7 @@
 
 {% block title %}Editar Receta: {{ data.nombre_receta }} {% endblock %}
 
-{% block volver_button %}
-    <a href="/perfil/{{ user_uid }}" class="volver-button">Volver</a>
-{% endblock %}
+
 
 {% block content %}
 <div class="wrapper-main">
@@ -16,6 +14,9 @@
         <form id="editRecipeForm" data-receta-id="{{ data.id }}" class="form-edit-recipe">
             <section class="comon__info">
                 <div class="cell">
+                    <div class="receta-nav-btn">
+                        <a href="/perfil/{{ user_uid }}" class="volver-button">Volver</a>
+                    </div>
                         <div class="img__box">
                             <img
                                 src="{{ data.portada or [

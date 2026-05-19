@@ -51,6 +51,9 @@
     @include mix.flexColumn($horizontal: start)
     gap: math.div(variables.$gap-min, 3)
     flex: 1 1
+    border: 1px solid variables.$light-buttons-color
+    padding: 0.5rem
+    border-radius: variables.$radius
 
 #tips_fieldset 
     @include mix.flexColumn($horizontal: start)
@@ -131,7 +134,7 @@
         @include mix.flexColumn($horizontal: start)
         width: 100%
         gap: calc(variables.$gap-min / 2)
-        border: 1px solid variables.$light-hover-color
+        border: 1px solid variables.$light-buttons-color
         padding: 0.5rem
         border-radius: variables.$radius
         .ingredient
@@ -167,6 +170,9 @@
     @include mix.flexColumn($horizontal: start)
     width: 100%
     gap: calc(variables.$gap-min / 2)
+    border: 1px solid variables.$light-buttons-color
+    padding: 0.5rem
+    border-radius: variables.$radius
     .step_label
         font-size: clamp(0.9rem, 1.5vw, 1.1rem)
         color: variables.$light-buttons-text
