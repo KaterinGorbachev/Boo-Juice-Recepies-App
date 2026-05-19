@@ -155,8 +155,15 @@
         </div>
     </footer>
 
+    <a href="#main" id="scroll-top-btn" class="scroll-top-btn hidden" aria-label="Volver arriba">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M12 4l-8 8h5v8h6v-8h5z" fill="currentColor"/>
+        </svg>
+    </a>
+
     <script src="{{ url_for('static', filename='scripts/menu_burger.js')}}"></script>
     <script src="{{ url_for('static', filename='scripts/page_spinner.js')}}"></script>
+    <script src="{{ url_for('static', filename='scripts/scroll_top.js')}}"></script>
 
     {% block scripts %}
 

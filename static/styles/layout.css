@@ -902,4 +902,37 @@ footer .footer__info .social svg:hover {
   color: #9d00ff;
 }
 
+.scroll-top-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  text-align: start;
+  background-color: #e8a7c2;
+  color: #61204e;
+  border: solid 2px #e8a7c2;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  text-decoration: none;
+  z-index: 1000;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+.scroll-top-btn.hidden {
+  display: flex;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+.scroll-top-btn:hover {
+  background: linear-gradient(135deg, #ffcd45, #ac5fff);
+}
+
 /*# sourceMappingURL=layout.css.map */

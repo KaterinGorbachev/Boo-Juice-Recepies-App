@@ -200,6 +200,7 @@
                     </button>
                                     
                 </div>
+                {% if data.pasos|length > 1 %}
                 <div class="step-box-wrapper">
                     <button type="button" class="step-scroll-btn step-scroll-btn--prev" aria-label="Scroll steps left">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="change_play_step_svg" fill="currentColor" style="transform: rotate(180deg); transform-origin: center;">
@@ -207,9 +208,11 @@
                         </svg>
                     </button>
                     <div class="step-box">
+                        
                         {% for item in data.pasos %}
                         <button class="player-by-step" type="button"> {{ item.numero_paso }} </button>
                         {% endfor %}
+                        
                     </div>
                     <button type="button" class="step-scroll-btn step-scroll-btn--next" aria-label="Scroll steps right">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="change_play_step_svg" fill="currentColor">
@@ -217,6 +220,7 @@
                         </svg>
                     </button>
                 </div>
+                {% endif %}
 
             </div>
             
