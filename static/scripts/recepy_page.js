@@ -35,6 +35,29 @@ function stateClose(){
 }
 
 
+//=============================================
+// "Volver" button — go back when we came from
+// the recipe list / profile, otherwise follow href
+//=============================================
+function booVolver(event){
+    try {
+        const ref = new URL(document.referrer);
+        const sameOrigin = ref.origin === location.origin;
+        const cameFromList = /^\/(recetas|perfil)(\/|$|#|\?)/.test(ref.pathname);
+        if (sameOrigin && cameFromList && history.length > 1) {
+            event.preventDefault();
+            history.back();
+            return false;
+        }
+    } catch (e) {
+        // empty or invalid referrer → fall through to href
+    }
+    return true; // follow href to /recetas#receta_id_X
+}
+// expose for inline onclick (module scope is not global)
+window.booVolver = booVolver;
+
+
 document.addEventListener("DOMContentLoaded", () => {
 
     //==============================================
