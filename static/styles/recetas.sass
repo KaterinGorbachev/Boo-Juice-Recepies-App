@@ -6,6 +6,8 @@
 
 .load-more
   @include mix.flexColumn()
+  margin-bottom: 4rem
+  margin-top: 2rem
   width: 100%
 
 
@@ -13,7 +15,6 @@
   @include mix.flexRow($horizontal: space-between)
   gap: 1rem
   width: 100%
-  margin: 1rem 0 1.5rem
   padding: 0.5rem
   border-radius: variables.$radius
   background-color: variables.$light-primary-background-color
@@ -93,7 +94,7 @@
     
 
     .cell 
-        @include mix.flexColumn()
+        @include mix.flexColumn($vertical: center, $horizontal: center)
         position: relative
         height: 250px
         border-radius: 5px

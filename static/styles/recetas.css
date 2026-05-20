@@ -4,6 +4,8 @@
   align-items: center;
   justify-content: center;
   text-align: start;
+  margin-bottom: 4rem;
+  margin-top: 2rem;
   width: 100%;
 }
 
@@ -15,7 +17,6 @@
   text-align: start;
   gap: 1rem;
   width: 100%;
-  margin: 1rem 0 1.5rem;
   padding: 0.5rem;
   border-radius: 15px;
   background-color: #FCEBD9;
@@ -98,16 +99,14 @@
 .grid {
   display: grid;
   width: 100%;
-  gap: 2rem;
+  gap: 1rem;
   grid-template-columns: min(100%, 300px);
   justify-content: center;
 }
 @media (min-width: 600px) {
   .grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 210px));
-    justify-content: start;
-    column-gap: 2.2rem;
-    row-gap: 3rem;
+    grid-template-columns: repeat(auto-fill, 225px);
+    justify-content: center;
   }
 }
 .grid .cell {

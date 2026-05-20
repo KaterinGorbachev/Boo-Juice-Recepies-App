@@ -11,7 +11,7 @@ except (ImportError, OSError) as e:
     from weasyprint import HTML
     _weasyprint_available = True
 except OSError:
-    _weasyprint_available = False    """
+    _weasyprint_available = False  """   
 #-----------------------------------------
 
 def generate_pdf(html_content, base_url=None):
