@@ -19,7 +19,7 @@
         <section class="comon__info">
             <div class="cell">
                 <div class="receta-nav-btn">
-                    <a href="/recetas#{{ 'receta_id_' + data.id|string }}" class="volver-button">< Todas recetas</a>
+                    <a href="/recetas#{{ 'receta_id_' + data.id|string }}" class="volver-button" id="volver-link">< Volver</a>
                 </div>
                 
                     <div class="img__box">
@@ -401,7 +401,7 @@
 <!-- <script src="https://js.puter.com/v2/"></script>
 <script src="https://code.responsivevoice.org/responsivevoice.js?key={{secretapi}}"></script>  -->
 <script src="{{ url_for('static', filename='scripts/player.js')}}"></script>
-<script type="module" src="{{ url_for('static', filename='scripts/recepy_page.js')}}"></script>
+<script src="{{ url_for('static', filename='scripts/recepy_page.js')}}"></script>
 
 
 
