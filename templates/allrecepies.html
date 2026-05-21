@@ -14,17 +14,22 @@
 
 <div class="page-description-title">
 
-    <h1 class="page__title">Recetas para Helloween</h1>
+    <h1 class="page__title">Recetas para Halloween</h1>
     <p class="description">Encuentra las mejores recetas para celebrar el Helloween con tus seres queridos.</p>
     <div class="search-box">
-        <input
+        <div class="search-input-box">
+            <label for="search-input">Nombre o ingrediente:</label>
+            <input
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="Buscar por nombre, descripción o ingrediente..."
+            placeholder="Nombre o ingrediente..."
             value="{{ q or '' }}"
             autocomplete="off"
-        >
+            >
+
+        </div>
+        
         <button id="search-btn" class="action-button" type="button">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 1.398a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/>

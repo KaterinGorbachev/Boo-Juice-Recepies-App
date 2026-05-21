@@ -7,6 +7,14 @@
 
 a, button 
     outline: none
+    @include mix.transition-ease
+    
+
+a 
+    color: variables.$title-color
+    &:hover
+        color: variables.$dark-h3-color
+        
 //-------------------------
 // button styles
 //-------------------------

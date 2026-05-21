@@ -25,23 +25,45 @@
     border-color: variables.$outline-btn-color
     box-shadow: 0 0 0 2px variables.$violet-glow
     background-color: variables.$light-text-background-color
+  
+  
 
-  .search-input
+  .search-input-box
     width: 100%
-    
-    padding: 0.65rem 1rem
-    border: transparent
-    border-radius: variables.$radius
-    color: variables.$light-title-h1-color
-    background: transparent
-    font-family: variables.$font-text
-    font-size: clamp(14px, 1rem, 16px)
-    outline: none
-    @include mix.transition-ease
 
-    &::placeholder
-      color: variables.$light-buttons-text
-      opacity: 0.8
+    label
+      display: none
+      padding: 0rem 0.5rem
+      font-size: 0.9rem
+      font-family: variables.$font-text
+      color: variables.$light-header-background-color    
+      font-weight: 400
+      @include mix.transition-ease
+
+    .search-input
+      width: 100%
+
+      padding: 0.2rem 0.5rem
+      border: transparent
+      border-radius: variables.$radius
+      color: variables.$light-title-h1-color
+      background: transparent
+      font-family: variables.$font-text
+      font-size: clamp(14px, 1rem, 16px)
+      outline: none
+      @include mix.transition-ease
+
+      &::placeholder
+        color: variables.$light-buttons-text
+        opacity: 0.8
+        @include mix.transition-ease
+
+    &:focus-within
+      label
+        display: block
+
+      .search-input::placeholder
+        opacity: 0
 
   .search-button
     padding: 0.65rem 1rem

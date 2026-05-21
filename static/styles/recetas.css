@@ -28,9 +28,21 @@
   box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
   background-color: #fefefe;
 }
-.search-box .search-input {
+.search-box .search-input-box {
   width: 100%;
-  padding: 0.65rem 1rem;
+}
+.search-box .search-input-box label {
+  display: none;
+  padding: 0rem 0.5rem;
+  font-size: 0.9rem;
+  font-family: "Bai Jamjuree", sans-serif;
+  color: #310A18;
+  font-weight: 400;
+  transition: all 0.5s ease-in-out;
+}
+.search-box .search-input-box .search-input {
+  width: 100%;
+  padding: 0.2rem 0.5rem;
   border: transparent;
   border-radius: 15px;
   color: #a71d56;
@@ -40,9 +52,16 @@
   outline: none;
   transition: all 0.5s ease-in-out;
 }
-.search-box .search-input::placeholder {
+.search-box .search-input-box .search-input::placeholder {
   color: #2B0125;
   opacity: 0.8;
+  transition: all 0.5s ease-in-out;
+}
+.search-box .search-input-box:focus-within label {
+  display: block;
+}
+.search-box .search-input-box:focus-within .search-input::placeholder {
+  opacity: 0;
 }
 .search-box .search-button {
   padding: 0.65rem 1rem;
