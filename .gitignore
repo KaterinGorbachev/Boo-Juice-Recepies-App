@@ -6,8 +6,12 @@ virtualenvironment/
 .virtualenvironment
 .venv
 .env
+.env**
+.env.test
+.env.test.example
 .entornosvirtuales
 .claude
+backups/
 
 
 .py[cad]
@@ -64,6 +68,10 @@ coverage
 # Cypress
 /cypress/videos/
 /cypress/screenshots/
+node_modules/
+cypress.env.json
+
+
 
 # Vitest
 __screenshots__/

@@ -283,6 +283,56 @@ Navigate to `/access` and enter the password set in `PASS_KEY_ADMIN`. The dashbo
 
 ---
 
+## Testing
+
+Cypress is used for end-to-end testing of the web interface. Tests are located in `testdata/cypress/`. To run tests:
+
+```bash
+# Install Cypress (if not already installed)
+npm init -y
+npm install cypress --save-dev
+```
+
+Open package.json and add two convenience scripts inside "scripts":
+
+"scripts": {
+  "cy:open": "cypress open",
+  "cy:run": "cypress run"
+}
+
+cy:open launches the interactive Test Runner (a real browser window where you watch tests run step-by-step — best while writing/debugging tests).
+cy:run runs headlessly in the terminal (no visible browser) — this is what CI uses.
+
+The first time you run npx cypress open, Cypress auto-generates its own scaffold folder structure (which we'll then adjust). Run:
+
+```bash
+npx cypress open
+```
+
+### Configure cypress.config.js
+
+Replace its generated contents with:
+
+const { defineConfig } = require('cypress')
+
+module.exports = defineConfig({
+  e2e: {
+    baseUrl: process.env.CYPRESS_BASE_URL || 'http://localhost:5000',
+    setupNodeEvents(on, config) {
+      return config
+    },
+  },
+  env: {
+    TEST_EMAIL: process.env.CYPRESS_TEST_EMAIL,
+    TEST_PASSWORD: process.env.CYPRESS_TEST_PASSWORD,
+  },
+})
+
+With baseUrl set, specs can call cy.visit('/') instead of the full URL.
+
+
+---
+
 ## Contributing
 
 1. Fork the repository and create a feature branch.
